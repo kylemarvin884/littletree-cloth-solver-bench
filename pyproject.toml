@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clothbench"
+version = "1.0.0"
+description = "Deterministic, offline benchmark harness for iterative solvers on implicit mass-spring cloth"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "cloth-solver-bench contributors" }]
+keywords = ["cloth-simulation", "iterative-solvers", "conjugate-gradient", "benchmark", "numpy"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4,<10"]
+
+[project.scripts]
+clothbench = "clothbench.cli:main"
+
+[tool.setuptools]
+packages = ["clothbench"]
+
+[tool.setuptools.package-dir]
+clothbench = "src/clothbench"
+
+[tool.setuptools.package-data]
+clothbench = ["scenes/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

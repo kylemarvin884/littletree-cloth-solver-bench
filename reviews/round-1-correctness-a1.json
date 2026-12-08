@@ -1,0 +1,41 @@
+{
+  "round": 1,
+  "attempt": 1,
+  "lens": "correctness",
+  "title": "Correctness and engineering quality",
+  "verdict": "fail",
+  "summary": "Review agent failed (exit 1).",
+  "tests": [],
+  "blocking": [
+    {
+      "id": "R0",
+      "severity": "high",
+      "file": "",
+      "issue": "Review agent failed",
+      "fix": "Re-run the review and provide the required verdict block."
+    },
+    {
+      "id": "T3",
+      "severity": "high",
+      "file": "",
+      "issue": "No passing test command was recorded for this gate",
+      "fix": "Run the project test suite and record the exact command and result."
+    },
+    {
+      "id": "P1",
+      "severity": "high",
+      "file": "",
+      "issue": "Review did not confirm policy compliance",
+      "fix": "Check the project against the published policy and set policy_ok=true only if compliant."
+    }
+  ],
+  "non_blocking": [],
+  "checked": [],
+  "policy_ok": false,
+  "tampered": false,
+  "changed_files": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "created_at": "2026-12-08T07:04:32.908Z",
+  "duration_ms": 1800453,
+  "log_file": ".littletree/logs/review-1-correctness-2026-12-08T06-34-32-420Z.log"
+}

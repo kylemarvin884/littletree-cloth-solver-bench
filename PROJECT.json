@@ -1,0 +1,165 @@
+{
+  "id": "p-mxe7zxe7-7f393c",
+  "slug": "cloth-solver-bench",
+  "title": "Cloth Solver Bench：布料仿真迭代求解器基准台",
+  "status": "planned",
+  "created_at": "2026-12-08T04:49:47.215Z",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "bot_version": "1.0.0",
+  "trend": {
+    "key": "c-aa209ad313",
+    "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+    "score": 0.7563,
+    "sources": [
+      "hackernews"
+    ],
+    "reasons": [
+      "高权重来源",
+      "榜单第 1 位",
+      "24 小时内更新"
+    ],
+    "scoreBreakdown": {
+      "source": 0.938,
+      "rank": 1,
+      "freshness": 1,
+      "diversity": 0,
+      "buildable": 0,
+      "junkPenalty": 0
+    },
+    "memberCount": 2,
+    "evidence": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "url": "https://news.ycombinator.com/item?id=50803387",
+        "rank": 1
+      },
+      {
+        "source": "hackernews",
+        "sourceId": "hackernews",
+        "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "url": "https://zhoujingyu.com/nedo/",
+        "rank": 4
+      }
+    ],
+    "items": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "url": "https://news.ycombinator.com/item?id=50803387",
+        "rank": 1,
+        "fetchedAt": "2026-12-08T04:49:25.392Z",
+        "meta": {
+          "updatedTime": 1796703705564,
+          "status": "cache",
+          "sourceName": "hackernews"
+        },
+        "clusterKey": "c-aa209ad313",
+        "score": 0.7563
+      },
+      {
+        "source": "hackernews",
+        "sourceId": "hackernews",
+        "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "url": "https://zhoujingyu.com/nedo/",
+        "rank": 4,
+        "fetchedAt": "2026-12-08T04:49:24.959Z",
+        "meta": {
+          "score": 53,
+          "comments": 5,
+          "by": "lnyan",
+          "hnId": 50803387,
+          "updatedTime": 1796695403000
+        },
+        "clusterKey": "c-aa209ad313",
+        "score": 0.7563
+      }
+    ]
+  },
+  "plan": {
+    "slug": "cloth-solver-bench",
+    "title": "Cloth Solver Bench：布料仿真迭代求解器基准台",
+    "summary": "一个离线、确定性的 Python 开发者工具，用同一套质量-弹簧布料场景与隐式欧拉推进，对 Jacobi、Gauss-Seidel、SOR、CG、PCG 五类迭代求解器做逐帧基准：记录迭代次数、相对残差、与稠密直接解的真实误差、耗时、钉住点漂移与机械能，并输出 CSV、JSON 汇总和自包含 SVG 报告。它同时提供 Policy 插拔点，让自研或学习型求解器能与经典基线在同一标尺下比较，但不训练模型、不复现论文指标。",
+    "why_now": "《Neural Deformable Optimizer: a learned iterative solver for cloth simulation》登上 Hacker News 趋势榜首（榜单第 1 位、24 小时内更新），讨论焦点是用学习到的优化器替换布料仿真的迭代求解，而这类方法的可信度只能靠与经典求解器在统一场景、统一容差下的逐帧对比来建立；当前缺少这样的公开基线台，因此现在构建它最有价值。",
+    "problem": "布料隐式仿真每帧需求解 A x = b（A 为质量矩阵加刚度矩阵，对称正定），工程上用 Jacobi、GS/SOR、CG、PCG 截断迭代。但各项目的网格、时间步、刚度、容差与初值互不相同，迭代次数无法横向比较；只看迭代次数会忽略每次迭代成本差异；钉住点漂移、能量暴涨等正确性问题又容易被性能优化掩盖。自研或学习型求解器还缺少与基线对齐的插拔点。",
+    "audience": "图形学与物理仿真开发者（为自研求解器找基线）、需要可复现教学案例的课程助教与学生、评估换求解器是否值得的引擎与工具链工程师。",
+    "value": "把布料、隐式时间步与迭代求解器组成的链路变成可测量对象：一条命令得到可复现的逐帧指标与可视化报告，换求解器或改参数即可量化差异。成功信号是同一场景下能稳定复现各求解器的收敛迭代数与误差，并用稠密直接解验证正确性。",
+    "project_type": "devtool",
+    "language": "Python",
+    "stack": [
+      "Python 3.11+",
+      "NumPy",
+      "argparse (stdlib)",
+      "tomllib (stdlib)",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "evidence": [
+      {
+        "claim": "《Neural Deformable Optimizer: a learned iterative solver for cloth simulation》在 Hacker News 趋势榜排名第 1，且 24 小时内更新。",
+        "source_title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "source_url": "https://news.ycombinator.com/item?id=50803387"
+      },
+      {
+        "claim": "该项目页面的标题表明其主题是为布料仿真提供一种学习得到的迭代求解器。",
+        "source_title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+        "source_url": "https://zhoujingyu.com/nedo/"
+      }
+    ],
+    "scope": {
+      "in": [
+        "规则网格质量-弹簧布料：结构、剪切、弯曲弹簧与可配置刚度、钉住点",
+        "隐式欧拉推进，矩阵不显式组装，使用 matrix-free 弹簧算子与 Dirichlet 钉住条件",
+        "五个求解器：Jacobi、Gauss-Seidel、SOR、CG、Jacobi 预条件 CG，统一 SolveResult 接口",
+        "逐帧度量：迭代数、相对残差、与稠密直接解的真实误差、耗时、钉住点漂移、机械能",
+        "TOML 场景配置与三个内置确定性场景，CLI 提供 run、validate、scenes 子命令",
+        "CSV 指标、JSON 汇总与自包含 SVG 的 HTML 报告",
+        "Policy 插拔点与三个非学习基线策略（固定次数、残差触发、自适应重启）",
+        "pytest 测试、GitHub Actions CI、README 与 MIT LICENSE"
+      ],
+      "out": [
+        "训练神经网络或复现论文的模型结构与指标",
+        "自碰撞、摩擦、StVK 或共旋等非线性弯曲模型",
+        "GPU 后端、实时渲染、动画播放器",
+        "Web 服务、外部 API、任何需要密钥或联网的功能"
+      ]
+    },
+    "features": [
+      "可配置的质量-弹簧布料场景（结构/剪切/弯曲弹簧、钉住点、重力、阻尼、时间步），用 TOML 声明且确定性生成",
+      "五个统一接口的迭代求解器（Jacobi、GS、SOR、CG、PCG-Jacobi），支持冷启动与热启动、容差与最大迭代数",
+      "逐帧基准度量：迭代数、相对残差、对稠密直接解的真实误差、耗时、钉住点漂移、机械能",
+      "一条命令生成 metrics.csv、summary.json 与自包含 SVG 的 HTML 报告（收敛曲线、每帧迭代数、能量曲线、末帧网格）",
+      "Policy 插拔点，让自研或学习型求解器与经典基线在同一场景、同一容差下逐帧比较"
+    ],
+    "success_criteria": [
+      "clothbench run --scene hanging --frames 120 --out out/ 在 30 秒内完成并生成 metrics.csv、summary.json、report.html；未达容差的求解器在汇总中被显式标记 converged=false",
+      "pytest 全绿，且断言 120 帧后钉住点位移不超过 1e-12、阻尼场景机械能单调不增（容差 1e-9）、10×10 网格上 CG 解与 numpy.linalg.solve 的最大绝对差不超过 1e-8",
+      "20×20 hanging 场景下 CG 的迭代次数显著低于 Jacobi（按量测断言并留出裕度）",
+      "同一命令连续运行两次，metrics.csv 字节级一致，报告不含时间戳等非确定字段",
+      "在仅安装 numpy 与 pytest 的干净环境中，README 的快速开始命令可逐条复现，且运行期无网络访问"
+    ],
+    "site": {
+      "needed": true,
+      "kind": "static",
+      "notes": "站点即生成的 report.html：单文件、内联 CSS 与 SVG、无 JavaScript 依赖、无外部字体或 CDN；另附一份默认场景的报告快照到 docs/ 便于直接查看。"
+    },
+    "risks": [
+      "钉住点的行/列屏蔽若处理不当会破坏对称正定，导致 CG 行为异常，因此用 matrix-free 屏蔽并以稠密直接解做回归验证",
+      "病态网格上 CG 可能达到 max_iter 仍不收敛，因此显式标记、禁止 NaN/Inf 进入汇总、默认 max_iter = 4×顶点数",
+      "墙钟耗时依赖机器、不能跨机器比较，因此报告同时给出迭代数，并声明耗时仅为本机观测",
+      "学习型求解器容易被过度解读，因此只提供 Policy 接口与三个非学习基线策略，文档明确不训练模型、不复现论文指标",
+      "90 分钟预算内范围膨胀，因此锁定 3 个场景、4 张 SVG、无碰撞与无 3D 渲染"
+    ],
+    "review_focus": [
+      "求解器数学正确性：A 的对称正定性、钉住点处理、残差与真实误差的定义是否一致",
+      "度量是否公平：是否混用冷/热启动、是否把未收敛帧计入均值、耗时与迭代数是否同时报告",
+      "确定性：随机源是否全部去除或固定，CSV 与 SVG 数值格式化是否稳定",
+      "HTML 与 SVG 输出是否转义，是否存在未声明的外部依赖或网络访问",
+      "文档是否诚实：不得出现未量测的性能声明或对论文指标的复述"
+    ],
+    "license": "MIT",
+    "planned_at": "2026-12-08T04:52:39.969Z"
+  }
+}

@@ -1,0 +1,30 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local benchmark output (the committed snapshots live in site/ and docs/)
+out/
+tmp/
+*.log
+
+# Tool caches
+.ruff_cache/
+.littletree/
+.tmp*
+.env
+.env.*
+!.env.example
+output/
+artifacts/

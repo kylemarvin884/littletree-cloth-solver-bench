@@ -1,0 +1,18 @@
+# Four points along the top edge pinned, with comparatively heavy damping:
+# used to check that mechanical energy never increases under implicit Euler.
+name = "drape"
+grid = [12, 12]
+spacing = 0.05
+vertex_mass = 0.02
+gravity = [0.0, -9.81, 0.0]
+dt = 0.01
+frames = 120
+damping = 0.5
+
+[stiffness]
+structural = 400.0
+shear = 120.0
+bending = 30.0
+
+[pins]
+vertices = [[0, 0], [0, 4], [0, 8], [0, 11]]
