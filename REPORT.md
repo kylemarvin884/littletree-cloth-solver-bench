@@ -4,7 +4,7 @@
 
 - 项目 ID：`p-mxe7zxe7-7f393c`
 - 状态：**已发布**
-- 生成时间：2026-12-08 08:05:05 UTC
+- 生成时间：2026-12-08 08:05:36 UTC
 - 模型：`opencode-go/deepseek-v4.1-flash`（全程锁定，无其他模型）
 - 项目类型：devtool / Python
 - 本地目录：`projects/2026-12-08-cloth-solver-bench`
@@ -137,9 +137,9 @@ python -m pip install -e .
 
 ## 发布信息
 
-- GitHub 仓库：—
-- Release：—
-- GitHub Pages：—
+- GitHub 仓库：https://github.com/kylemarvin884/littletree-cloth-solver-bench
+- Release：https://github.com/kylemarvin884/littletree-cloth-solver-bench/releases/tag/v1.0.0
+- GitHub Pages：https://kylemarvin884.github.io/littletree-cloth-solver-bench/
 - Cloudflare Pages：—
 - 版本：`v1.0.0`
 - 可见性：`public`
